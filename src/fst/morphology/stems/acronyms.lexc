@@ -225,14 +225,17 @@ LEXICON userdomain
     user ;
     domain ;
 
+! Lowercase only in user/predomain/realdomain/pathcontent/pathcontentend:
+! initial capitals are handled by inituppercase.compose and all-caps by
+! UpCase(lexmorph, U) in the tokeniser pmscripts. Listing both [a-z] and
+! [A-Z] here turns each ASCII uppercase letter into two unmergeable arcs
+! under UpCase (Q:q vs Q:Q), causing 2^n backtracking on every long
+! all-caps word.
 LEXICON user
     < [ a | b | c | d | e | f | g | h | i | j | k
       | l | m | n | o | p | q | r | s | t | u | v
-      | w | x | y | z | A | B | C | D | E | F | G
-      | H | I | J | K | L | M | N | O | P | Q | R
-      | S | T | U | V | W | X | Y | Z |%. |%:
-      |%- |%_
-      |%0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]^>1 > userend;
+      | w | x | y | z | %. | %: | %- | %_
+      | %0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]^>1 > userend;
 
 LEXICON userend
  %@ domain ; ! @ - to reset syntax colouring
@@ -244,11 +247,8 @@ LEXICON domain
 LEXICON predomain
     < [ a | b | c | d | e | f | g | h | i | j | k
       | l | m | n | o | p | q | r | s | t | u | v
-      | w | x | y | z | A | B | C | D | E | F | G
-      | H | I | J | K | L | M | N | O | P | Q | R
-      | S | T | U | V | W | X | Y | Z |%. |%:
-      |%- |%_
-      |%0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]+ > realdomain ;
+      | w | x | y | z | %. | %: | %- | %_
+      | %0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]+ > realdomain ;
 
 ! We require that the domain name must be at least two letters or numbers -
 ! no full stop or other delimiter as the last two characters of the
@@ -257,10 +257,8 @@ LEXICON predomain
 LEXICON realdomain
     < [ a | b | c | d | e | f | g | h | i | j | k
       | l | m | n | o | p | q | r | s | t | u | v
-      | w | x | y | z | A | B | C | D | E | F | G
-      | H | I | J | K | L | M | N | O | P | Q | R
-      | S | T | U | V | W | X | Y | Z
-      |%0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]^>1 > topdomain ;
+      | w | x | y | z
+      | %0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]^>1 > topdomain ;
 
 LEXICON topdomain
  . topdomainlist ;
@@ -277,21 +275,17 @@ LEXICON path
 LEXICON pathcontent
     < [ a | b | c | d | e | f | g | h | i | j | k
       | l | m | n | o | p | q | r | s | t | u | v
-      | w | x | y | z | A | B | C | D | E | F | G
-      | H | I | J | K | L | M | N | O | P | Q | R
-      | S | T | U | V | W | X | Y | Z |%. |%/ |%~
-      |%0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
-      |%- |%_ |%? |%& |%= |%% |%# |%@ ]+ > pathcontentend ;
+      | w | x | y | z | %. | %/ | %~
+      | %0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+      | %- | %_ | %? | %& | %= | %% | %# | %@ ]+ > pathcontentend ;
 
 ! @ - to reset syntax colouring
 
 LEXICON pathcontentend
     < [ a | b | c | d | e | f | g | h | i | j | k
       | l | m | n | o | p | q | r | s | t | u | v
-      | w | x | y | z | A | B | C | D | E | F | G
-      | H | I | J | K | L | M | N | O | P | Q | R
-      | S | T | U | V | W | X | Y | Z |%/ |%_ |%#
-      |%0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]^>1 > endlex ;
+      | w | x | y | z | %/ | %_ | %#
+      | %0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]^>1 > endlex ;
 
 LEXICON endlex
 ! < "+Sem/Url":0 > # ;
